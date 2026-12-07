@@ -1,0 +1,740 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoBairro | Missão Ambiental</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#e5f5e8,#c8e6c9);
+    color: #263b2b;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: 30px auto;
+    background: white;
+    padding: 28px;
+    border-radius: 22px;
+    box-shadow: 0 10px 35px #00000018;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #218838;
+}
+
+.subtitle {
+    color: #718078;
+    margin-top: 8px;
+}
+
+.music-box {
+    background: #f0f8f1;
+    padding: 15px;
+    border-radius: 14px;
+    margin: 20px 0;
+}
+
+.music-box button, button {
+    cursor: pointer;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.music-btn {
+    background: #218838;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 25px;
+}
+
+.music-box input {
+    flex: 1;
+    min-width: 100px;
+    accent-color: #218838;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: #f2f8f2;
+    padding: 13px 5px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.stat strong {
+    display: block;
+    color: #218838;
+    font-size: 22px;
+}
+
+.stat span {
+    font-size: 12px;
+    color: #718078;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #e6eee7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: #28a745;
+    transition: .3s;
+}
+
+.question {
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 25px 0 20px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    background: #f8fbf8;
+    border: 2px solid #dce8dd;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 15px;
+    color: #263b2b;
+    transition: .2s;
+}
+
+.answer:hover:not(:disabled) {
+    background: #e9f7ec;
+    border-color: #28a745;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+.answer.correct {
+    background: #d4edda;
+    border-color: #28a745;
+}
+
+.answer.wrong {
+    background: #f8d7da;
+    border-color: #dc3545;
+}
+
+.feedback {
+    margin-top: 17px;
+    padding: 14px;
+    border-radius: 12px;
+    line-height: 1.5;
+    display: none;
+}
+
+.feedback.success {
+    display: block;
+    background: #d4edda;
+    color: #155724;
+}
+
+.feedback.error {
+    display: block;
+    background: #fff3cd;
+    color: #856404;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.hint-btn {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.next-btn {
+    background: #218838;
+    color: white;
+    display: none;
+}
+
+.result {
+    display: none;
+    text-align: center;
+    padding: 15px 0;
+}
+
+.result h2 {
+    color: #218838;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.final-score {
+    font-size: 48px;
+    font-weight: bold;
+    color: #218838;
+    margin: 20px;
+}
+
+.medal {
+    font-size: 55px;
+    margin: 15px;
+}
+
+.result p {
+    line-height: 1.6;
+    color: #647568;
+}
+
+.restart-btn {
+    width: 100%;
+    padding: 15px;
+    background: #218838;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    color: #87948a;
+    margin-top: 25px;
+    font-size: 12px;
+}
+
+@media(max-width:500px) {
+    .container {
+        padding: 19px;
+        margin: 5px auto;
+    }
+
+    .question {
+        font-size: 19px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo"> EcoBairro</div>
+    <p class="subtitle">
+        Uma pequena missão pode transformar o nosso planeta.
+    </p>
+</header>
+
+<!-- MÚSICA -->
+<div class="music-box">
+    <div class="music-controls">
+        <button class="music-btn" id="musicButton">
+             Ligar música
+        </button>
+
+        <label for="volume">Volume</label>
+        <input type="range" id="volume"
+               min="0" max="100" value="25">
+    </div>
+ <audio id="backgroundMusic"
+           src="musica-ecobairro.M4A"
+           loop></audio>
+
+    <p style="font-size:12px;color:#718078;margin-top:9px">
+         Relaxa, concentra-te e diverte-te!
+    </p>
+</div>
+
+<!-- ESTATÍSTICAS -->
+<div class="stats">
+    <div class="stat">
+        <strong id="points">0</strong>
+        <span>Pontos</span>
+    </div>
+
+    <div class="stat">
+        <strong id="errors">0</strong>
+        <span>Erros</span>
+    </div>
+
+    <div class="stat">
+        <strong id="streak">0</strong>
+        <span>Sequência </span>
+    </div>
+</div>
+
+<div id="game">
+
+    <div class="progress-info">
+        <span id="questionNumber">Pergunta 1 de 8</span>
+        <span id="percentage">0%</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <h2 class="question" id="question"></h2>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="actions">
+        <button class="action-btn hint-btn"
+                id="hintButton">
+            💡 Pedir uma dica
+        </button>
+
+        <button class="action-btn next-btn"
+                id="nextButton">
+            Próxima pergunta →
+        </button>
+    </div>
+
+</div>
+
+<!-- RESULTADO -->
+<div class="result" id="result">
+
+    <div class="medal" id="medal">🏆</div>
+
+    <h2>Missão concluída!</h2>
+
+    <div class="final-score" id="finalScore">0/8</div>
+
+    <p id="resultMessage"></p>
+
+    <p id="resultDetails" style="margin-top:12px"></p>
+
+    <button class="restart-btn" id="restartButton">
+        🔄 Começar nova missão
+    </button>
+
+</div>
+
+<div class="footer">
+    EcoBairro © 2026 | O futuro começa nas nossas atitudes.
+</div>
+
+</div>
+
+<script>
+
+// PERGUNTAS
+const questions = [
+{
+    question: "Qual é a melhor forma de manter o bairro limpo?",
+    answers: [
+        "Deitar lixo na rua",
+        "Colocar o lixo nos locais apropriados",
+        "Queimar todo o lixo",
+        "Deixar o lixo no chão"
+    ],
+    correct: 1,
+    hint: "Pensa numa atitude que ajuda toda a comunidade.",
+    explanation: "Colocar o lixo nos locais apropriados ajuda a manter o bairro limpo."
+},
+{
+    question: "O que significa reciclar?",
+    answers: [
+        "Destruir materiais",
+        "Deitar tudo no rio",
+        "Transformar materiais usados em novos produtos",
+        "Queimar plástico"
+    ],
+    correct: 2,
+    hint: "É uma forma de dar uma nova vida aos materiais.",
+    explanation: "A reciclagem permite aproveitar materiais usados e reduzir o desperdício."
+},
+{
+    question: "Como podemos economizar água?",
+    answers: [
+        "Deixar a torneira aberta",
+        "Tomar banhos muito demorados",
+        "Fechar a torneira quando não é necessária",
+        "Desperdiçar água"
+    ],
+    correct: 2,
+    hint: "Pensa no que podes fazer enquanto escovas os dentes.",
+    explanation: "Fechar a torneira evita o desperdício de água."
+},
+{
+    question: "Qual é uma consequência da poluição do ar?",
+    answers: [
+        "Melhoria da saúde",
+        "Problemas respiratórios",
+        "Água mais limpa",
+        "Aumento da vegetação"
+    ],
+    correct: 1,
+    hint: "O ar poluído afeta principalmente a respiração.",
+    explanation: "A poluição do ar pode provocar doenças respiratórias."
+},
+{
+    question: "O que devemos fazer para proteger as árvores?",
+    answers: [
+        "Cortá-las sem necessidade",
+        "Queimá-las",
+        "Proteger e plantar mais árvores",
+        "Destruir as florestas"
+    ],
+    correct: 2,
+    hint: "As árvores são importantes para o equilíbrio da natureza.",
+    explanation: "As árvores ajudam a purificar o ar e protegem o ambiente."
+},
+{
+    question: "Qual destes materiais pode ser reciclado?",
+    answers: [
+        "Garrafas de plástico",
+        "Fumo",
+        "Água suja",
+        "Luz solar"
+    ],
+    correct: 0,
+    hint: "É um recipiente que utilizamos frequentemente.",
+    explanation: "Garrafas de plástico podem ser recicladas quando encaminhadas adequadamente."
+},
+{
+    question: "Como podemos combater a poluição no bairro?",
+    answers: [
+        "Organizando campanhas de limpeza",
+        "Deitando lixo nos rios",
+        "Queimando resíduos",
+        "Destruindo espaços verdes"
+    ],
+    correct: 0,
+    hint: "Pensa numa atividade que reúne os moradores.",
+    explanation: "As campanhas de limpeza promovem a participação comunitária."
+},
+{
+    question: "Quem é responsável pela proteção do ambiente?",
+    answers: [
+        "Apenas o Governo",
+        "Apenas os professores",
+        "Todas as pessoas",
+        "Apenas os ambientalistas"
+    ],
+    correct: 2,
+    hint: "Todos podemos contribuir com pequenas atitudes.",
+    explanation: "A proteção ambiental é uma responsabilidade de todos."
+}
+];
+
+let current = 0;
+let score = 0;
+let errors = 0;
+let streak = 0;
+let answered = false;
+let hintUsed = false;
+
+const $ = id => document.getElementById(id);
+
+// MÚSICA
+const music = $("backgroundMusic");
+
+$("musicButton").addEventListener("click", async () => {
+    try {
+        if (music.paused) {
+            await music.play();
+            $("musicButton").textContent = " Desligar música";
+        } else {
+            music.pause();
+            $("musicButton").textContent = " Ligar música";
+        }
+    } catch (error) {
+        alert("Não foi possível tocar a música. Confirma se o ficheiro MP3 está na pasta do site.");
+    }
+});
+
+$("volume").addEventListener("input", event => {
+    music.volume = Number(event.target.value) / 100;
+});
+
+music.volume = 0.25;
+
+// EFEITOS SONOROS
+function sound(type) {
+    try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+
+        const ctx = new Audio();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        const frequencies = {
+            correct: 660,
+            wrong: 220,
+            finish: 880
+        };
+
+        osc.frequency.value = frequencies[type];
+        osc.type = "sine";
+
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001, ctx.currentTime + 0.25
+        );
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+        osc.onended = () => ctx.close();
+    } catch (error) {
+        // O jogo continua mesmo sem efeitos sonoros.
+    }
+}
+
+// MOSTRAR PERGUNTA
+function showQuestion() {
+    answered = false;
+    hintUsed = false;
+
+    const q = questions[current];
+
+    $("question").textContent = q.question;
+    $("questionNumber").textContent =
+        `Pergunta ${current + 1} de ${questions.length}`;
+
+    const percent = Math.round(current / questions.length * 100);
+
+    $("progress").style.width = percent + "%";
+    $("percentage").textContent = percent + "%";
+
+    $("answers").innerHTML = "";
+    $("feedback").className = "feedback";
+    $("feedback").textContent = "";
+
+    $("nextButton").style.display = "none";
+    $("hintButton").disabled = false;
+    $("hintButton").style.opacity = "1";
+
+    q.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.addEventListener("click", () => {
+            checkAnswer(index, button);
+        });
+
+        $("answers").appendChild(button);
+    });
+
+    updateStats();
+}
+
+// RESPONDER
+function checkAnswer(index, selected) {
+    if (answered) return;
+
+    const q = questions[current];
+    const buttons = document.querySelectorAll(".answer");
+
+    if (index === q.correct) {
+        answered = true;
+        selected.classList.add("correct");
+
+        score += hintUsed ? 5 : 10;
+        streak++;
+
+        sound("correct");
+
+        let message = "🌟 Excelente! " + q.explanation;
+
+        if (streak >= 3) {
+            message += " 🔥 Estás numa sequência incrível!";
+        } else {
+            message += " Continua assim!";
+        }
+
+        $("feedback").className = "feedback success";
+        $("feedback").textContent = message;
+
+        buttons.forEach(button => button.disabled = true);
+
+        $("nextButton").style.display = "block";
+        $("nextButton").textContent =
+            current === questions.length - 1
+            ? "Ver resultado "
+            : "Continuar →";
+
+    } else {
+        errors++;
+        streak = 0;
+
+        selected.classList.add("wrong");
+        selected.disabled = true;
+
+        sound("wrong");
+
+        $("feedback").className = "feedback error";
+        $("feedback").textContent =
+            " Não faz mal! Respira, pensa novamente e tenta outra opção. Tu consegues!";
+
+        // A pergunta continua. Não passa para a seguinte.
+    }
+
+    updateStats();
+}
+
+// DICAS
+$("hintButton").addEventListener("click", () => {
+    if (answered || hintUsed) return;
+
+    hintUsed = true;
+
+    $("feedback").className = "feedback";
+    $("feedback").style.display = "block";
+    $("feedback").style.background = "#fff3cd";
+    $("feedback").style.color = "#856404";
+    $("feedback").textContent =
+        "💡 Dica: " + questions[current].hint;
+
+    $("hintButton").disabled = true;
+    $("hintButton").style.opacity = "0.5";
+});
+
+// ESTATÍSTICAS
+function updateStats() {
+    $("points").textContent = score;
+    $("errors").textContent = errors;
+    $("streak").textContent = streak;
+}
+
+// PRÓXIMA PERGUNTA
+$("nextButton").addEventListener("click", () => {
+    if (!answered) return;
+
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+});
+
+// RESULTADO
+function showResult() {
+    $("game").style.display = "none";
+    $("result").style.display = "block";
+
+    $("progress").style.width = "100%";
+    $("percentage").textContent = "100%";
+
+    $("finalScore").textContent =
+        score + " pontos";
+
+    let medal;
+    let message;
+
+    if (score >= 70) {
+        medal = "";
+        message = "Incrível! És um verdadeiro guardião do ambiente!";
+    } else if (score >= 50) {
+        medal = "";
+        message = "Muito bem! Tens espírito de proteção ambiental.";
+    } else if (score >= 30) {
+        medal = "";
+        message = "Bom trabalho! Continua a aprender e a participar.";
+    } else {
+        medal = "";
+        message = "Cada tentativa ensina algo. O planeta conta contigo!";
+    }
+
+    $("medal").textContent = medal;
+    $("resultMessage").textContent = message;
+
+    $("resultDetails").textContent =
+        `Acertos: ${current} | Erros: ${errors} | Pontuação: ${score} pontos.`;
+
+    sound("finish");
+}
+
+// RECOMEÇAR
+$("restartButton").addEventListener("click", () => {
+    current = 0;
+    score = 0;
+    errors = 0;
+    streak = 0;
+    answered = false;
+
+    $("result").style.display = "none";
+    $("game").style.display = "block";
+
+    showQuestion();
+});
+
+showQuestion();
+
+</script>
+
+</body>
+</html>

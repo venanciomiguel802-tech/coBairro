@@ -1,0 +1,168 @@
+
+.contacto-intro {
+    background: #174d34;
+    color: white;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.contacto-intro .container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.contacto-intro h1 {
+    font-size: clamp(28px, 5vw, 43px);
+    margin: 18px 0;
+}
+
+.contacto-intro p {
+    line-height: 1.8;
+    color: #e1eee5;
+}
+
+.etiqueta {
+    color: #bce5c9;
+    font-weight: bold;
+}
+
+.area-denuncia {
+    padding: 65px 20px;
+}
+
+.area-denuncia > .container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.informacao-denuncia {
+    background: #e9f3ec;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.informacao-denuncia h2,
+.formulario-denuncia h2 {
+    color: #205b3b;
+    margin-bottom: 15px;
+}
+
+.informacao-denuncia p,
+.informacao-denuncia li,
+.formulario-denuncia > p {
+    line-height: 1.8;
+    color: #58665c;
+}
+
+.informacao-denuncia ul {
+    padding-left: 22px;
+    margin-top: 20px;
+}
+
+.informacao-denuncia li {
+    margin-bottom: 12px;
+}
+
+.formulario-denuncia {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e3e9e4;
+    border-radius: 12px;
+    box-shadow: 0 5px 22px #00000009;
+}
+
+.formulario-denuncia form {
+    margin-top: 25px;
+}
+
+.formulario-denuncia .campo {
+    margin-bottom: 20px;
+}
+
+.formulario-denuncia label {
+    display: block;
+    font-weight: bold;
+    color: #344c3b;
+    margin-bottom: 8px;
+}
+
+.formulario-denuncia input,
+.formulario-denuncia select,
+.formulario-denuncia textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5ded7;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.formulario-denuncia textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.formulario-denuncia input:focus,
+.formulario-denuncia select:focus,
+.formulario-denuncia textarea:focus {
+    outline: 2px solid #a6d5b5;
+    border-color: #328052;
+}
+
+.formulario-denuncia button {
+    width: 100%;
+    padding: 15px;
+    background: #247347;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.formulario-denuncia button:hover {
+    background: #174d34;
+}
+
+.pre-visualizacao {
+    margin-top: 12px;
+    padding: 15px;
+    background: #f3f7f3;
+    border: 1px dashed #a8bbaa;
+    border-radius: 8px;
+    text-align: center;
+    color: #718075;
+}
+
+.pre-visualizacao img {
+    max-width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#mensagemDenuncia {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+footer {
+    background: #174d34;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+@media (max-width: 750px) {
+    .area-denuncia > .container {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario-denuncia,
+    .informacao-denuncia {
+        padding: 22px;
+    }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividades | EcoBairro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="ativipa.js" defer></script>
+</head>
+<body>
+
+<header class="cabecalho">
+    <a href="index.html" class="logo">Eco<span>Bairro</span></a>
+
+    <nav class="menu">
+        <a href="Contacto e participação.html">Contacto e participação</a>
+        <a href="atividades.html" class="ativo">Atividades</a>
+        <a href="quiz.html">Jogo ambiental</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero hero-curto">
+        <div class="hero-conteudo">
+            <span class="etiqueta">Juntos fazemos a diferença</span>
+            <h1>Atividades ambientais</h1>
+            <p>
+                Descobre iniciativas que ajudam a melhorar o nosso bairro
+                e participa nas ações de proteção do ambiente.
+            </p>
+            <a href="#propor" class="botao">Propor uma atividade</a>
+        </div>
+    </section>
+
+    <section class="secao">
+        <div class="titulo-secao">
+            <h2>Ideias de atividades</h2>
+            <p>Algumas iniciativas que podemos realizar na comunidade.</p>
+        </div>
+
+        <div class="grelha">
+            <article class="cartao">
+                <div class="cartao-icone"></div>
+                <h3>Limpeza comunitária</h3>
+                <p>
+                    Organizar uma ação de limpeza em ruas,
+                    jardins e espaços públicos.
+                </p>
+                <button class="botao participar-atividade"
+                    data-atividade="Limpeza comunitária">
+                    Quero participar
+                </button>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-icone"></div>
+                <h3>Separação de resíduos</h3>
+                <p>
+                    Ensinar a comunidade a separar os resíduos
+                    e identificar materiais recicláveis.
+                </p>
+                <button class="botao participar-atividade"
+                    data-atividade="Separação de resíduos">
+                    Quero participar
+                </button>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-icone"></div>
+                <h3>Plantação de árvores</h3>
+                <p>
+                    Incentivar a plantação e os cuidados
+                    com árvores e espaços verdes.
+                </p>
+                <button class="botao participar-atividade"
+                    data-atividade="Plantação de árvores">
+                    Quero participar
+                </button>
+            </article>
+        </div>
+    </section>
+
+    <section class="secao secao-clara" id="propor">
+        <div class="titulo-secao">
+            <span class="etiqueta">A tua ideia também conta</span>
+            <h2>Propõe uma atividade</h2>
+            <p>Preenche os dados e apresenta a tua iniciativa ambiental.</p>
+        </div>
+
+        <form id="formAtividade" class="formulario">
+            <label for="nomeAluno">Nome do participante</label>
+            <input type="text" id="nomeAluno" required
+                placeholder="O teu nome">
+
+            <label for="tituloAtividade">Nome da atividade</label>
+            <input type="text" id="tituloAtividade" required
+                placeholder="Ex.: Campanha de limpeza">
+
+            <label for="descricaoAtividade">Descrição da atividade</label>
+            <textarea id="descricaoAtividade" rows="5" required
+                placeholder="Explica a tua ideia..."></textarea>
+
+            <label for="localAtividade">Local sugerido</label>
+            <input type="text" id="localAtividade" required
+                placeholder="Onde poderá acontecer?">
+
+            <button type="submit" class="botao">Enviar proposta</button>
+            <p id="mensagemAtividade" class="mensagem-formulario"
+                aria-live="polite"></p>
+        </form>
+    </section>
+
+    <section class="secao">
+        <div class="titulo-secao">
+            <h2>Propostas registadas neste navegador</h2>
+            <p>As propostas guardadas nesta demonstração aparecem abaixo.</p>
+        </div>
+        <div id="listaAtividadesGuardadas" class="lista-registos">
+            <p class="texto-vazio">Ainda não existem propostas registadas.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <p>© 2026 EcoBairro — A comunidade é parte da solução.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,539 @@
+/* =====================================
+   1. CONFIGURAÇÕES GERAIS
+===================================== */
+
+:root {
+    --verde: #23834b;
+    --verde-escuro: #145c35;
+    --verde-claro: #eaf5ed;
+    --fundo: #ffffff;
+    --texto: #26352b;
+    --cinza: #68756d;
+    --borda: #dce7df;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =====================================
+   2. CABEÇALHO E MENU
+===================================== */
+
+.cabecalho {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--borda);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--verde-escuro);
+}
+
+.logo span {
+    color: var(--verde);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 23px;
+}
+
+.menu a {
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    color: var(--verde);
+}
+
+/* =====================================
+   3. CAPA PRINCIPAL
+===================================== */
+
+.hero {
+    min-height: 390px;
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(12, 62, 34, 0.88),
+        rgba(25, 103, 55, 0.62)),
+        url("../imagens/bairro-verde.svg") center/cover no-repeat,
+        var(--verde-escuro);
+    color: #ffffff;
+}
+
+.hero-conteudo {
+    max-width: 690px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+.hero p {
+    font-size: 17px;
+    max-width: 600px;
+    margin-bottom: 25px;
+    color: #f0f7f1;
+}
+
+.hero-curto {
+    min-height: 300px;
+}
+
+.etiqueta {
+    display: inline-block;
+    color: var(--verde);
+    background: var(--verde-claro);
+    border-radius: 30px;
+    padding: 7px 15px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hero .etiqueta {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* =====================================
+   4. BOTÕES
+===================================== */
+
+.botao {
+    display: inline-block;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 21px;
+    background: var(--verde);
+    color: #ffffff;
+    font-weight: 700;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.botao:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-2px);
+}
+
+.botao-secundario {
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    margin-top: 10px;
+}
+
+.botao-secundario:hover {
+    background: #d5eadb;
+    color: var(--verde-escuro);
+}
+
+/* =====================================
+   5. SECÇÕES E TÍTULOS
+===================================== */
+
+.secao {
+    padding: 65px 7%;
+}
+
+.secao-clara {
+    background: #f5f9f6;
+}
+
+.titulo-secao {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 35px;
+}
+
+.titulo-secao h1,
+.titulo-secao h2 {
+    font-size: clamp(25px, 4vw, 35px);
+    color: var(--verde-escuro);
+    margin: 12px 0;
+}
+
+.titulo-secao p {
+    color: var(--cinza);
+}
+
+/* =====================================
+   6. CARTÕES
+===================================== */
+
+.grelha {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.cartao {
+    background: #ffffff;
+    padding: 28px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(20, 70, 40, 0.06);
+    transition: 0.3s;
+}
+
+.cartao:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(20, 70, 40, 0.10);
+}
+
+.cartao-icone {
+    font-size: 35px;
+    margin-bottom: 13px;
+}
+
+.cartao h3 {
+    color: var(--verde-escuro);
+    margin-bottom: 10px;
+}
+
+.cartao p {
+    color: var(--cinza);
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   7. FAIXA VERDE
+===================================== */
+
+.faixa-verde {
+    background: var(--verde-escuro);
+    color: #ffffff;
+    text-align: center;
+    padding: 45px 7%;
+}
+
+.faixa-verde h2 {
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   8. FORMULÁRIOS
+===================================== */
+
+.formulario {
+    max-width: 680px;
+    margin: auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(20, 70, 40, 0.05);
+}
+
+.formulario label {
+    display: block;
+    margin: 17px 0 7px;
+    color: var(--verde-escuro);
+    font-weight: 700;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd9cf;
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--texto);
+    outline: none;
+}
+
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(35, 131, 75, 0.10);
+}
+
+.formulario textarea {
+    resize: vertical;
+}
+
+.formulario button {
+    margin-top: 20px;
+}
+
+.mensagem-formulario {
+    margin-top: 15px;
+    font-weight: 600;
+    color: var(--verde-escuro);
+}
+
+.previsualizacao img {
+    display: block;
+    max-width: 100%;
+    max-height: 250px;
+    margin-top: 12px;
+    border-radius: 8px;
+}
+
+/* =====================================
+   9. LISTA DE REGISTOS
+===================================== */
+
+.lista-registos {
+    max-width: 800px;
+    margin: auto;
+}
+
+.registo {
+    background: #ffffff;
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--verde);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.registo h3 {
+    color: var(--verde-escuro);
+    margin-bottom: 6px;
+}
+
+.registo p {
+    color: var(--cinza);
+    margin: 4px 0;
+}
+
+.texto-vazio {
+    text-align: center;
+    color: var(--cinza);
+    padding: 20px;
+}
+
+/* =====================================
+   10. JOGO AMBIENTAL
+===================================== */
+
+.pagina-jogo {
+    min-height: 70vh;
+    padding: 55px 7%;
+    background: #f5f9f6;
+}
+
+.caixa-quiz {
+    max-width: 720px;
+    margin: auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(20, 70, 40, 0.07);
+}
+
+.centro {
+    text-align: center;
+}
+
+.centro h2 {
+    color: var(--verde-escuro);
+    margin: 12px 0;
+}
+
+.centro p {
+    color: var(--cinza);
+    margin-bottom: 20px;
+}
+
+.icone-grande {
+    font-size: 55px;
+}
+
+.informacao-quiz {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--verde-escuro);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.barra-fundo {
+    height: 9px;
+    background: #e5eee7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.barra-progresso {
+    width: 0;
+    height: 100%;
+    background: var(--verde);
+    transition: width 0.3s;
+}
+
+#textoPergunta {
+    color: var(--verde-escuro);
+    margin-bottom: 20px;
+}
+
+.alternativas {
+    display: grid;
+    gap: 12px;
+}
+
+.alternativa {
+    width: 100%;
+    padding: 14px;
+    text-align: left;
+    background: #f7faf7;
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+    color: var(--texto);
+    transition: 0.2s;
+}
+
+.alternativa:hover:not(:disabled) {
+    border-color: var(--verde);
+    background: var(--verde-claro);
+}
+
+.alternativa:disabled {
+    cursor: default;
+}
+
+.alternativa.correta {
+    background: #e1f4e6;
+    border-color: #23834b;
+}
+
+.alternativa.errada {
+    background: #fdeaea;
+    border-color: #c84b4b;
+}
+
+.mensagem-resposta {
+    margin: 18px 0;
+    font-weight: 700;
+}
+
+/* =====================================
+   11. RODAPÉ
+===================================== */
+
+.rodape {
+    background: #103d27;
+    color: #e8f3eb;
+    text-align: center;
+    padding: 23px 7%;
+    font-size: 13px;
+}
+
+/* =====================================
+   12. RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 800px) {
+    .cabecalho {
+        flex-direction: column;
+        padding: 15px 5%;
+    }
+
+    .menu {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .grelha {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+}
+
+@media (max-width: 550px) {
+    .grelha {
+        grid-template-columns: 1fr;
+    }
+
+    .secao {
+        padding: 45px 5%;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 45px 6%;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .caixa-quiz {
+        padding: 22px 17px;
+    }
+
+    .formulario {
+        padding: 20px;
+    }
+
+    .informacao-quiz {
+        font-size: 13px;
+    }
+
+    .menu {
+        gap: 10px;
+    }
+}

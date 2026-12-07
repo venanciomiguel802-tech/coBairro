@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto e Denúncias | EcoBairro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="ativapa.js" defer></script>
+</head>
+<body>
+
+<header class="cabecalho">
+    <a href="index.html" class="logo">Eco<span>Bairro</span></a>
+
+    <nav class="menu">
+        <a href="index.html">EcoBairro</a>
+        <a href="atividades.html">Atividades</a>
+        <a href="quiz.html">Jogo ambiental</a>
+        <a href="contacto.html" class="ativo">Contacto</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero hero-curto">
+        <div class="hero-conteudo">
+            <span class="etiqueta">A tua voz faz a diferença</span>
+            <h1>Contacto e participação</h1>
+            <p>
+                Tens uma sugestão ou identificaste um problema ambiental?
+                Partilha a informação connosco.
+            </p>
+            <a href="#denunciar" class="botao">Fazer uma denúncia</a>
+        </div>
+    </section>
+
+    <section class="secao" id="denunciar">
+        <div class="titulo-secao">
+            <span class="etiqueta">Ajuda a proteger o bairro</span>
+            <h2>Denunciar um problema ambiental</h2>
+            <p>
+                Informa sobre situações como lixo acumulado,
+                queima de resíduos ou poluição.
+            </p>
+        </div>
+
+        <form id="formDenuncia" class="formulario">
+            <label for="nomeDenunciante">Nome (opcional)</label>
+            <input type="text" id="nomeDenunciante"
+                placeholder="O teu nome">
+
+            <label for="tipoProblema">Tipo de problema</label>
+            <select id="tipoProblema" required>
+                <option value="">Seleciona uma opção</option>
+                <option value="Lixo acumulado">Lixo acumulado</option>
+                <option value="Queima de resíduos">Queima de resíduos</option>
+                <option value="Poluição da água">Poluição da água</option>
+                <option value="Poluição do ar">Poluição do ar</option>
+                <option value="Entulho na via pública">Entulho na via pública</option>
+                <option value="Outro">Outro problema</option>
+            </select>
+
+            <label for="localDenuncia">Local da ocorrência</label>
+            <input type="text" id="localDenuncia" required
+                placeholder="Indica o bairro, rua ou referência">
+
+            <label for="descricaoDenuncia">Descrição do problema</label>
+            <textarea id="descricaoDenuncia" rows="5" required
+                placeholder="Descreve o que aconteceu..."></textarea>
+
+            <label for="fotoDenuncia">Fotografia (opcional)</label>
+            <input type="file" id="fotoDenuncia" accept="image/*">
+            <div id="previsualizacaoFoto" class="previsualizacao"></div>
+
+            <button type="submit" class="botao">Enviar denúncia</button>
+            <p id="mensagemDenuncia" class="mensagem-formulario"
+                aria-live="polite"></p>
+        </form>
+    </section>
+
+    <section class="secao secao-clara">
+        <div class="titulo-secao">
+            <h2>Outras formas de ajudar</h2>
+            <p>
+                Também podes participar nas nossas atividades
+                e partilhar ideias para melhorar o ambiente.
+            </p>
+            <a href="atividades.html" class="botao">Ver atividades</a>
+        </div>
+    </section>
+
+    <section class="secao">
+        <div class="titulo-secao">
+            <h2>Denúncias registadas neste navegador</h2>
+            <p>Área demonstrativa para consultar os registos realizados aqui.</p>
+        </div>
+        <div id="listaDenuncias" class="lista-registos">
+            <p class="texto-vazio">Ainda não existem denúncias registadas.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <p>© 2026 EcoBairro — Cuidar do ambiente é responsabilidade de todos.</p>
+</footer>
+
+</body>
+</html>

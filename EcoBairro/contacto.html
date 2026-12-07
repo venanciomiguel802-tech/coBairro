@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EcoBairro - comunidade e ambiente">
+    <title>EcoBairro | Contacto</title>
+    <link rel="stylesheet" href="css/contacto.css">
+</head>
+<body>
+<header>
+<div class="logo">Eco<span>Bairro</span></div>
+<nav aria-label="Menu principal">
+
+<a class="" href="index.html">Início</a>
+<a class="" href="sobre.html">Sobre</a>
+<a class="" href="problemas.html">Problemas</a>
+<a class="" href="Contacto e participação.html">Contacto e participação</a>
+<a class="ativo" href="contacto.html">Contacto</a>
+</nav>
+</header>
+<main><h1>Contacto e sugestões</h1><p>Encontraste um problema ambiental ou tens uma ideia para melhorar o bairro? Envia a tua mensagem através do formulário.</p><form onsubmit="event.preventDefault();alert('Obrigado! A tua mensagem foi registada nesta demonstração.');this.reset();"><label for="nome">Nome</label><input id="nome" name="nome" required placeholder="O teu nome"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="exemplo@email.com"><label for="tipo">Tipo de assunto</label><select id="tipo" name="tipo"><option>Denúncia de problema ambiental</option><option>Sugestão</option><option>Participar numa atividade</option></select><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required placeholder="Descreve a tua mensagem..."></textarea><button type="submit">Enviar mensagem</button></form><p><small>Nota: este formulário é demonstrativo e ainda não envia mensagens para um servidor.</small></p></main><footer><strong>EcoBairro</strong> — Juntos por um bairro mais limpo e saudável.<br><small>Projeto educativo de sensibilização ambiental.</small></footer></body></html>
